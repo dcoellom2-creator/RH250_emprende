@@ -4,16 +4,241 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RH 250 Emprende - Ecosistema operativo</title>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/config.js"></script>
-  <script src="assets/app.js"></script>
+
+  <style>
+    :root {
+      --fondo: #0f172a;
+      --fondo2: #111827;
+      --tarjeta: #1e293b;
+      --tarjeta2: #243044;
+      --texto: #f8fafc;
+      --muted: #cbd5e1;
+      --azul: #38bdf8;
+      --verde: #22c55e;
+      --amarillo: #facc15;
+      --borde: rgba(255,255,255,0.14);
+      --sombra: 0 18px 45px rgba(0,0,0,0.35);
+      --radio: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.20), transparent 32%),
+        radial-gradient(circle at top right, rgba(34,197,94,0.15), transparent 30%),
+        linear-gradient(180deg, var(--fondo) 0%, var(--fondo2) 55%, #020617 100%);
+      color: var(--texto);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      padding: 64px 0 32px;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.12);
+      color: #bae6fd;
+      border: 1px solid rgba(56,189,248,0.35);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 850px;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+      padding: 14px 4%;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav a {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      color: white;
+      border-color: var(--azul);
+      background: rgba(56,189,248,0.12);
+    }
+
+    main {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      padding: 36px 0 60px;
+    }
+
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .kpi div {
+      background: rgba(30,41,59,0.88);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+      color: var(--muted);
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--azul);
+      margin-bottom: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(30,41,59,0.95), rgba(15,23,42,0.95));
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 28px;
+      box-shadow: var(--sombra);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.4px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 8px 0 0;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, var(--azul), #2563eb);
+      color: white;
+      font-weight: 700;
+      min-height: 44px;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn.sec {
+      background: linear-gradient(135deg, var(--verde), #15803d);
+    }
+
+    .btn.gray {
+      background: rgba(255,255,255,0.08);
+      border-color: var(--borde);
+      color: var(--texto);
+    }
+
+    .frase {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 18px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--borde);
+      color: var(--muted);
+      text-align: center;
+      padding: 30px 4%;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 850px) {
+      .kpi,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding-top: 42px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
 <header>
   <span class="etiqueta">Sistema RH 250 · Emprende · Día 2</span>
   <h1>RH 250 Emprende - Ecosistema operativo</h1>
-  <p>Portal del Día 2 para activar compromisos, organizar evidencias y conectar Kobo, Drive, matriz y seguimiento.</p>
+  <p>
+    Portal del Día 2 para activar compromisos, organizar evidencias y conectar Kobo,
+    Drive, matriz de seguimiento y repositorio documental.
+  </p>
 </header>
+
 <nav>
   <a href="index.html">Inicio</a>
   <a href="pages/modulo2.html">Módulo 2</a>
@@ -21,50 +246,92 @@
   <a href="pages/seguimiento.html">Seguimiento</a>
   <a href="pages/documentacion.html">Documentación</a>
 </nav>
+
 <main>
 
-<section class="kpi">
-  <div><strong>1</strong>Identificar habilidad</div>
-  <div><strong>2</strong>Construir oferta</div>
-  <div><strong>3</strong>Activar compromiso</div>
-  <div><strong>4</strong>Dar seguimiento</div>
-</section>
+  <section class="kpi">
+    <div><strong>1</strong>Identificar habilidad</div>
+    <div><strong>2</strong>Construir oferta</div>
+    <div><strong>3</strong>Activar compromiso</div>
+    <div><strong>4</strong>Dar seguimiento</div>
+  </section>
 
-<section class="grid">
-  <article class="card">
-    <h2>Módulo 2: RH 250 Emprende</h2>
-    <p>Ruta para pasar de una habilidad inicial a una oferta sencilla, un posible cliente y una acción verificable de 24 a 48 horas.</p>
-    <a class="btn sec" href="pages/modulo2.html">Ver módulo</a>
-  </article>
-  <article class="card">
-    <h2>Formulario Kobo</h2>
-    <p>Registro de participantes, idea, frase de venta, cliente potencial, apoyo requerido y compromiso.</p>
-    <a class="btn" data-link="kobo" href="#">Abrir formulario</a>
-    <a class="btn gray" href="pages/kobo.html">Ver instrucciones</a>
-  </article>
-  <article class="card">
-    <h2>Seguimiento operativo</h2>
-    <p>Matriz para controlar compromisos, evidencias, responsables, estado y prioridad.</p>
-    <a class="btn sec" data-link="sheet" href="#">Abrir matriz</a>
-    <a class="btn gray" href="pages/seguimiento.html">Ver control</a>
-  </article>
-  <article class="card">
-    <h2>Repositorio documental</h2>
-    <p>Guías, matrices, protocolo, rúbrica, mensajes y evidencias del proceso.</p>
-    <a class="btn" data-link="drive" href="#">Abrir Drive</a>
-    <a class="btn gray" href="pages/documentacion.html">Ver estructura</a>
-  </article>
-</section>
+  <section class="grid">
 
-<section class="card">
-  <h2>Mensaje central del Día 2</h2>
-  <p>Hoy no buscamos que todos tengan una empresa formada. Buscamos que cada participante declare una capacidad, formule una primera oferta y asuma un compromiso verificable.</p>
-  <p><strong>Fórmula de venta:</strong> Ofrezco _______ para ayudar a _______ a resolver _______.</p>
-</section>
+    <article class="card">
+      <h2>Módulo 2: RH 250 Emprende</h2>
+      <p>
+        Ruta para pasar de una habilidad inicial a una oferta sencilla, un posible cliente
+        y una acción verificable de 24 a 48 horas.
+      </p>
+      <a class="btn sec" href="pages/modulo2.html">Ver módulo</a>
+    </article>
+
+    <article class="card">
+      <h2>Formulario Kobo</h2>
+      <p>
+        Registro de participantes, idea, frase de venta, cliente potencial, apoyo requerido
+        y compromiso.
+      </p>
+      <a class="btn" id="linkKobo" href="#" target="_blank" rel="noopener">Abrir formulario</a>
+      <a class="btn gray" href="pages/kobo.html">Ver instrucciones</a>
+    </article>
+
+    <article class="card">
+      <h2>Seguimiento operativo</h2>
+      <p>
+        Matriz para controlar compromisos, evidencias, responsables, estado y prioridad.
+      </p>
+      <a class="btn sec" id="linkSheet" href="#" target="_blank" rel="noopener">Abrir matriz</a>
+      <a class="btn gray" href="pages/seguimiento.html">Ver control</a>
+    </article>
+
+    <article class="card">
+      <h2>Repositorio documental</h2>
+      <p>
+        Guías, matrices, protocolo, rúbrica, mensajes y evidencias del proceso.
+      </p>
+      <a class="btn" id="linkDrive" href="#" target="_blank" rel="noopener">Abrir Drive</a>
+      <a class="btn gray" href="pages/documentacion.html">Ver estructura</a>
+    </article>
+
+  </section>
+
+  <section class="card">
+    <h2>Mensaje central del Día 2</h2>
+    <p>
+      Hoy no buscamos que todos tengan una empresa formada. Buscamos que cada participante
+      declare una capacidad, formule una primera oferta y asuma un compromiso verificable.
+    </p>
+
+    <div class="frase">
+      <strong>Fórmula de venta:</strong><br>
+      Ofrezco _______ para ayudar a _______ a resolver _______.
+    </div>
+  </section>
 
 </main>
+
 <footer>
   RH 250 Emprende. Ecosistema HTML editable para GitHub Pages, Drive y KoboToolbox.
 </footer>
+
+<script>
+  /*
+    Coloca aquí tus enlaces reales cuando los tengas.
+    Mientras estén en "#", los botones no saldrán del portal.
+  */
+
+  const LINKS = {
+    kobo: "#",
+    sheet: "#",
+    drive: "#"
+  };
+
+  document.getElementById("linkKobo").href = LINKS.kobo;
+  document.getElementById("linkSheet").href = LINKS.sheet;
+  document.getElementById("linkDrive").href = LINKS.drive;
+</script>
+
 </body>
 </html>
